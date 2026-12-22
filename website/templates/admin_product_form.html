@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Edit product' if p else 'Add product' }}{% endblock %}
+{% block content %}
+<form class="box" method="post" enctype="multipart/form-data">
+  <h1>{{ 'Edit product' if p else 'Add product' }}</h1>
+  <div class="row">
+    <label>SKU <input name="sku" value="{{ f.sku or '' }}" required pattern="[A-Za-z0-9\-]{3,20}" title="3-20 letters, digits or dashes"></label>
+    <label>Price (EGP) <input type="number" name="price" value="{{ f.price or '' }}" required min="0.01" step="0.01"></label>
+  </div>
+  <label>Name <input name="name" value="{{ f.name or '' }}" required minlength="2" maxlength="120"></label>
+  <label>Description <textarea name="description" maxlength="1000" rows="3">{{ f.description or '' }}</textarea></label>
+  <div class="row">
+    <label>Category
+      <select name="category_id" required>
+        <option value="">Choose…</option>
+        {% for c in categories %}<option value="{{ c.category_id }}" {{ 'selected' if c.category_id|string == f.category_id|string }}>{{ c.name }}</option>{% endfor %}
+      </select></label>
+    <label>Supplier
+      <select name="supplier_id" required>
+        <option value="">Choose…</option>
+        {% for s in suppliers %}<option value="{{ s.supplier_id }}" {{ 'selected' if s.supplier_id|string == f.supplier_id|string }}>{{ s.name }}</option>{% endfor %}
+      </select></label>
+  </div>
+  <div class="row">
+    <label>Stock <input type="number" name="stock_qty" value="{{ f.stock_qty }}" required min="0" step="1"></label>
+    <label>Reorder below <input type="number" name="reorder_level" value="{{ f.reorder_level }}" required min="0" step="1"></label>
+    <label>Reorder quantity <input type="number" name="reorder_qty" value="{{ f.reorder_qty }}" required min="1" step="1"></label>
+  </div>
+  <label>Picture (PNG, JPG or WEBP, up to 2 MB{{ ', leave empty to keep this one' if f.image_file }})
+    {% if f.image_file %}<img class="thumb" src="{{ f|picture }}" alt="">{% endif %}
+    <input type="file" name="image" accept=".png,.jpg,.jpeg,.webp"></label>
+  <label class="check"><input type="checkbox" name="is_active" {{ 'checked' if f.is_active }}> Active (uncheck to stop selling it)</label>
+  <button>Save</button>
+</form>
+{% endblock %}

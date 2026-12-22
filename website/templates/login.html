@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<form class="box" method="post">
+  <h1>Log in</h1>
+  {% if error %}<ul class="errors"><li>{{ error }}</li></ul>{% endif %}
+  <label>Email <input type="email" name="email" value="{{ request.form.email }}" required maxlength="100"></label>
+  <label>Password <input type="password" name="password" required maxlength="64"></label>
+  <button>Log in</button>
+  <p>New here? <a href="{{ url_for('signup') }}">Create an account</a></p>
+</form>
+{% endblock %}

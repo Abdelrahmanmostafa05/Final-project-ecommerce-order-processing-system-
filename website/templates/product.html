@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ p.name }}{% endblock %}
+{% block content %}
+<p><a href="/">← All products</a></p>
+<h1>{{ p.name }}</h1>
+<img class="photo" src="{{ p|picture }}" alt="{{ p.name }}">
+<table class="details">
+  <tr><th>Category</th><td>{{ p.category }}</td></tr>
+  <tr><th>SKU</th><td>{{ p.sku }}</td></tr>
+  <tr><th>Price</th><td><b>{{ p.price|money }}</b></td></tr>
+  <tr><th>Availability</th><td>{% if not p.is_active %}<span class="bad">No longer sold</span>
+      {% elif p.stock_qty == 0 %}<span class="bad">Out of stock</span>
+      {% else %}<span class="good">{{ p.stock_qty }} in stock</span>{% endif %}</td></tr>
+  <tr><th>Description</th><td>{{ p.description or '' }}</td></tr>
+</table>
+{% if session.user and session.user.role == 'customer' and p.is_active and p.stock_qty > 0 %}
+  <form class="inline" method="post" action="{{ url_for('cart_add') }}">
+    <input type="hidden" name="product_id" value="{{ p.product_id }}">
+    <input type="number" name="quantity" value="1" min="1" max="{{ [p.stock_qty, 99]|min }}" required>
+    <button>Add to cart</button>
+  </form>
+{% elif session.user and session.user.role == 'admin' %}
+  <a class="button" href="{{ url_for('admin.product_form', pid=p.product_id) }}">Edit product</a>
+{% elif not session.user %}
+  <p><a href="{{ url_for('login') }}">Log in</a> to buy.</p>
+{% endif %}
+{% endblock %}

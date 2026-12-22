@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Supplier orders{% endblock %}
+{% block content %}
+<h1>Supplier orders</h1>
+<form class="bar" method="post" action="{{ url_for('admin.supplier_order_new') }}">
+  <select name="product_id" required>
+    <option value="">Reorder a product…</option>
+    {% for p in products %}<option value="{{ p.product_id }}">{{ p.name }}</option>{% endfor %}
+  </select>
+  <input type="number" name="quantity" placeholder="Quantity" min="1" step="1" required>
+  <button>Place order</button>
+</form>
+<table>
+  <tr><th>#</th><th>Product</th><th>Supplier</th><th>Quantity</th><th>Ordered</th><th>Status</th><th></th></tr>
+  {% for o in orders %}
+  <tr>
+    <td>{{ o.supplier_order_id }}</td>
+    <td>{{ o.product }} <small class="muted">(stock now {{ o.stock_qty }})</small></td>
+    <td>{{ o.supplier }}</td>
+    <td>{{ o.quantity }}</td>
+    <td>{{ o.ordered_at.strftime('%d %b %Y') }}</td>
+    <td>{% if o.status == 'pending' %}<span class="warn">Pending</span>
+        {% else %}<span class="good">Received {{ o.received_at.strftime('%d %b') }}</span>{% endif %}</td>
+    <td>{% if o.status == 'pending' %}
+      <form method="post" action="{{ url_for('admin.supplier_order_receive', soid=o.supplier_order_id) }}">
+        <button>Confirm arrival</button>
+      </form>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

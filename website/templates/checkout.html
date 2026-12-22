@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<table>
+  <tr><th>Product</th><th>Quantity</th><th>Total</th></tr>
+  {% for l in lines %}<tr><td>{{ l.name }}</td><td>{{ l.quantity }}</td><td>{{ l.line_total|money }}</td></tr>{% endfor %}
+  <tr><td colspan="2">Subtotal</td><td>{{ subtotal|money }}</td></tr>
+  {% if discount %}<tr class="good"><td colspan="2">Discount ({{ f.promo_code }})</td><td>− {{ discount|money }}</td></tr>{% endif %}
+  <tr><th colspan="2">Total to pay</th><th>{{ (subtotal - discount)|money }}</th></tr>
+</table>
+
+<form class="box" method="post">
+  <h2>Promo code (optional)</h2>
+  <div class="inline">
+    <input name="promo_code" value="{{ f.promo_code }}" pattern="[A-Za-z0-9]{4,20}" title="4-20 letters or digits">
+    <button class="secondary" name="action" value="apply" formnovalidate>Apply</button>
+  </div>
+
+  <h2>Shipping</h2>
+  <label>Address <input name="ship_address" value="{{ f.ship_address }}" minlength="5" maxlength="200" required></label>
+  <label>City <input name="ship_city" value="{{ f.ship_city }}" minlength="2" maxlength="50" required></label>
+  <label>Phone <input name="ship_phone" value="{{ f.ship_phone }}" pattern="\+?[0-9]{10,14}" title="10-14 digits" required></label>
+
+  <h2>Payment</h2>
+  <p class="muted">Test card: 4242 4242 4242 4242. Only the last 4 digits are stored.</p>
+  <label>Card number <input name="card_number" pattern="[0-9 ]{13,23}" title="13-19 digits" required></label>
+  <label>Expiry (MM/YY) <input name="card_expiry" value="{{ f.card_expiry }}" pattern="(0[1-9]|1[0-2])/[0-9]{2}" placeholder="12/30" required></label>
+  <label>CVV <input name="card_cvv" pattern="[0-9]{3,4}" title="3 or 4 digits" required></label>
+
+  <button name="action" value="pay">Pay {{ (subtotal - discount)|money }}</button>
+</form>
+{% endblock %}

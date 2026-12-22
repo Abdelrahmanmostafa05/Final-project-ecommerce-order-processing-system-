@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Cart{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+{% if not lines %}
+  <p>Your cart is empty. <a href="/">Start shopping</a></p>
+{% else %}
+<table>
+  <tr><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th></tr>
+  {% for l in lines %}
+  <tr>
+    <td><img class="thumb" src="{{ l|picture }}" alt=""> <a href="{{ url_for('product', pid=l.product_id) }}">{{ l.name }}</a>
+      {% if not l.is_active or l.quantity > l.stock_qty %}<br><span class="bad">Only {{ l.stock_qty if l.is_active else 0 }} available</span>{% endif %}</td>
+    <td>{{ l.price|money }}</td>
+    <td>
+      <form class="inline" method="post" action="{{ url_for('cart_update') }}">
+        <input type="hidden" name="product_id" value="{{ l.product_id }}">
+        <input type="number" name="quantity" value="{{ l.quantity }}" min="0" max="99" required title="0 removes the item">
+        <button>Update</button>
+      </form>
+    </td>
+    <td>{{ l.line_total|money }}</td>
+  </tr>
+  {% endfor %}
+  <tr><th colspan="3">Subtotal</th><th>{{ subtotal|money }}</th></tr>
+</table>
+<p class="muted">Set a quantity to 0 to remove the item.</p>
+<a class="button" href="{{ url_for('checkout') }}">Checkout</a>
+{% endif %}
+{% endblock %}

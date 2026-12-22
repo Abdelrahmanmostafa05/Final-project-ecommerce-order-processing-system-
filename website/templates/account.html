@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}My account{% endblock %}
+{% block content %}
+<form class="box" method="post">
+  <h1>My account</h1>
+  <div class="row">
+    <label>First name <input name="first_name" value="{{ f.first_name }}" required minlength="2" maxlength="50" pattern="[\p{L} '.\-]+"></label>
+    <label>Last name <input name="last_name" value="{{ f.last_name }}" required minlength="2" maxlength="50" pattern="[\p{L} '.\-]+"></label>
+  </div>
+  <label>Email <input type="email" name="email" value="{{ f.email }}" required maxlength="100"></label>
+  <label>Phone <input name="phone" value="{{ f.phone or '' }}" pattern="\+?[0-9]{10,14}" title="10-14 digits"></label>
+  <label>Address <input name="address" value="{{ f.address or '' }}" maxlength="200"></label>
+  <label>City <input name="city" value="{{ f.city or '' }}" maxlength="50"></label>
+  <h2>Change password <small>(leave empty to keep it)</small></h2>
+  <label>Current password <input type="password" name="current_password"></label>
+  <div class="row">
+    <label>New password <input type="password" name="new_password" minlength="8" maxlength="64"
+           pattern="(?=.*[A-Za-z])(?=.*\d).+" title="At least 8 characters with a letter and a digit"></label>
+    <label>Confirm <input type="password" name="confirm_password" data-same-as="new_password"></label>
+  </div>
+  <button>Save</button>
+</form>
+{% endblock %}

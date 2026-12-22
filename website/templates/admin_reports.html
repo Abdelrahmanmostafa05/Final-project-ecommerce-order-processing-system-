@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h1>Reports</h1>
+<form class="bar" method="get">
+  <label>From <input type="date" name="from" value="{{ start }}" required></label>
+  <label>To <input type="date" name="to" value="{{ end }}" required></label>
+  <button>Show</button>
+</form>
+
+<h2>Sales</h2>
+<table>
+  <tr><th>Period</th><th>Orders</th><th>Discounts given</th><th>Sales (after discounts)</th></tr>
+  <tr><td>{{ start }} to {{ end }}</td><td>{{ summary.orders }}</td><td>{{ summary.discounts|money }}</td><td><b>{{ summary.sales|money }}</b></td></tr>
+  <tr><td>Last month</td><td>{{ last_month.orders }}</td><td></td><td><b>{{ last_month.sales|money }}</b></td></tr>
+</table>
+
+<h2>Top 5 customers</h2>
+<table>
+  <tr><th>Customer</th><th>Email</th><th>Orders</th><th>Spent</th></tr>
+  {% for c in customers %}<tr><td>{{ c.first_name }} {{ c.last_name }}</td><td>{{ c.email }}</td><td>{{ c.orders }}</td><td>{{ c.spent|money }}</td></tr>
+  {% else %}<tr><td colspan="4">No orders in this period.</td></tr>{% endfor %}
+</table>
+
+<h2>Top 10 best-selling products</h2>
+<table>
+  <tr><th>Product</th><th>Units sold</th><th>Revenue</th></tr>
+  {% for b in best %}<tr><td>{{ b.name }}</td><td>{{ b.units }}</td><td>{{ b.revenue|money }}</td></tr>
+  {% else %}<tr><td colspan="3">No sales in this period.</td></tr>{% endfor %}
+</table>
+
+<h2>Pending supplier orders</h2>
+<table>
+  <tr><th>Product</th><th>Supplier</th><th>Quantity</th><th>Ordered on</th></tr>
+  {% for o in pending %}<tr><td>{{ o.product }}</td><td>{{ o.supplier }}</td><td>{{ o.quantity }}</td><td>{{ o.ordered_at.strftime('%d %b %Y') }}</td></tr>
+  {% else %}<tr><td colspan="4">Nothing pending.</td></tr>{% endfor %}
+</table>
+
+<h2>Promo code usage</h2>
+<table>
+  <tr><th>Code</th><th>Times used</th><th>Discount given</th></tr>
+  {% for p in promos %}<tr><td>{{ p.code }}</td><td>{{ p.uses }}</td><td>{{ p.discount|money }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

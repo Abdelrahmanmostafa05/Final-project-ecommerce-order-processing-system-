@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<form class="box" method="post">
+  <h1>Create an account</h1>
+  <div class="row">
+    <label>First name <input name="first_name" value="{{ f.first_name }}" required minlength="2" maxlength="50" pattern="[\p{L} '.\-]+"></label>
+    <label>Last name <input name="last_name" value="{{ f.last_name }}" required minlength="2" maxlength="50" pattern="[\p{L} '.\-]+"></label>
+  </div>
+  <label>Email <input type="email" name="email" value="{{ f.email }}" required maxlength="100"></label>
+  <label>Phone (optional) <input name="phone" value="{{ f.phone }}" pattern="\+?[0-9]{10,14}" title="10-14 digits"></label>
+  <label>Password <input type="password" name="new_password" required minlength="8" maxlength="64"
+         pattern="(?=.*[A-Za-z])(?=.*\d).+" title="At least 8 characters with a letter and a digit"></label>
+  <label>Confirm password <input type="password" name="confirm_password" required data-same-as="new_password"></label>
+  <button>Sign up</button>
+</form>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Promo codes{% endblock %}
+{% block content %}
+<h1>Promo codes <a class="button" href="{{ url_for('admin.promo_form') }}">+ New code</a></h1>
+<table>
+  <tr><th>Code</th><th>Discount</th><th>Min order</th><th>Used</th><th>Valid</th><th>Status</th><th></th></tr>
+  {% for p in promos %}
+  <tr>
+    <td><b>{{ p.code }}</b></td>
+    <td>{{ '%g%%'|format(p.discount_value) if p.discount_type == 'percent' else p.discount_value|money }}</td>
+    <td>{{ p.min_order_amount|money }}</td>
+    <td>{{ p.used }}{{ ' / %s' % p.max_uses if p.max_uses }}{{ ' (max %s per customer)' % p.max_uses_per_customer if p.max_uses_per_customer }}</td>
+    <td>{{ p.valid_from.strftime('%d %b %Y') }} – {{ p.valid_to.strftime('%d %b %Y') }}</td>
+    <td>{% if not p.is_active %}<span class="bad">Disabled</span>
+        {% elif not p.in_dates %}<span class="muted">Out of dates</span>
+        {% elif p.max_uses and p.used >= p.max_uses %}<span class="muted">Used up</span>
+        {% else %}<span class="good">Active</span>{% endif %}</td>
+    <td><a href="{{ url_for('admin.promo_form', promo_id=p.promo_id) }}">Edit</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · TechNest</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% set user = session.user %}
+<header>
+  <a class="brand" href="/">TechNest</a>
+  <nav>
+    <a href="/">Shop</a>
+    {% if user and user.role == 'customer' %}
+      <a href="{{ url_for('cart') }}">Cart ({{ cart_count }})</a>
+      <a href="{{ url_for('orders') }}">My orders</a>
+    {% elif user and user.role == 'admin' %}
+      <a href="{{ url_for('admin.products') }}">Products</a>
+      <a href="{{ url_for('admin.supplier_orders') }}">Supplier orders</a>
+      <a href="{{ url_for('admin.promos') }}">Promo codes</a>
+      <a href="{{ url_for('admin.reports') }}">Reports</a>
+    {% endif %}
+    {% if user %}
+      <a href="{{ url_for('account') }}">My account</a>
+      <form method="post" action="{{ url_for('logout') }}"><button class="link">Log out</button></form>
+    {% else %}
+      <a href="{{ url_for('login') }}">Log in</a>
+      <a href="{{ url_for('signup') }}">Sign up</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% for message in get_flashed_messages() %}<p class="flash">{{ message }}</p>{% endfor %}
+  {% if errors %}<ul class="errors">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<script>
+  // Browser check that HTML attributes cannot do alone: the two passwords must match.
+  document.querySelectorAll('[data-same-as]').forEach(function (input) {
+    var other = document.getElementsByName(input.dataset.sameAs)[0];
+    function check() { input.setCustomValidity(input.value === other.value ? '' : 'Passwords do not match.'); }
+    input.addEventListener('input', check);
+    other.addEventListener('input', check);
+  });
+</script>
+</body>
+</html>

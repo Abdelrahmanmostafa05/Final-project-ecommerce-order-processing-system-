@@ -1,0 +1,11 @@
+# secrets: each person makes their own .env from website/.env.example
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# tools
+.claude/

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Edit promo code' if p else 'New promo code' }}{% endblock %}
+{% block content %}
+<form class="box" method="post">
+  <h1>{{ 'Edit promo code' if p else 'New promo code' }}</h1>
+  <label>Code <input name="code" value="{{ f.code or '' }}" required pattern="[A-Za-z0-9]{4,20}" title="4-20 letters or digits"></label>
+  <div class="row">
+    <label>Type
+      <select name="discount_type">
+        <option value="percent">Percent of the order</option>
+        <option value="fixed" {{ 'selected' if f.discount_type == 'fixed' }}>Fixed amount (EGP)</option>
+      </select></label>
+    <label>Discount <input type="number" name="discount_value" value="{{ f.discount_value or '' }}" required min="0.01" step="0.01"></label>
+    <label>Minimum order <input type="number" name="min_order_amount" value="{{ f.min_order_amount }}" min="0" step="0.01"></label>
+  </div>
+  <div class="row">
+    <label>Total uses <input type="number" name="max_uses" value="{{ f.max_uses or '' }}" min="1" step="1" placeholder="Unlimited"></label>
+    <label>Uses per customer <input type="number" name="max_uses_per_customer" value="{{ f.max_uses_per_customer or '' }}" min="1" step="1" placeholder="Unlimited"></label>
+  </div>
+  <div class="row">
+    <label>Valid from <input type="datetime-local" name="valid_from" value="{{ f.valid_from }}" required></label>
+    <label>Valid to <input type="datetime-local" name="valid_to" value="{{ f.valid_to }}" required></label>
+  </div>
+  <label class="check"><input type="checkbox" name="is_active" {{ 'checked' if f.is_active }}> Enabled</label>
+  <button>Save</button>
+</form>
+{% endblock %}

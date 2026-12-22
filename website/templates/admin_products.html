@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<h1>Products <a class="button" href="{{ url_for('admin.product_form') }}">+ Add product</a></h1>
+<form class="bar" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="Name or SKU" maxlength="100">
+  <button>Search</button>
+</form>
+<table>
+  <tr><th></th><th>SKU</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Reorder below / qty</th><th>Status</th><th></th></tr>
+  {% for p in products %}
+  <tr class="{{ 'muted' if not p.is_active }}">
+    <td><img class="thumb" src="{{ p|picture }}" alt=""></td>
+    <td>{{ p.sku }}</td>
+    <td>{{ p.name }}</td>
+    <td>{{ p.category }}</td>
+    <td>{{ p.price|money }}</td>
+    <td class="{{ 'bad' if p.stock_qty < p.reorder_level }}"><b>{{ p.stock_qty }}</b>
+      {% if p.on_order %}<br><small>+{{ p.on_order }} on order</small>{% endif %}</td>
+    <td>{{ p.reorder_level }} / {{ p.reorder_qty }}</td>
+    <td>{{ 'Active' if p.is_active else 'Retired' }}</td>
+    <td><a href="{{ url_for('admin.product_form', pid=p.product_id) }}">Edit</a></td>
+  </tr>
+  {% endfor %}
+</table>
+<p class="muted">Red stock = below the reorder level. A supplier order is then placed automatically.</p>
+{% endblock %}
